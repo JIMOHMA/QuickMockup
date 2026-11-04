@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickMockup</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">QuickMockup</div>
+    <div class="tagline">PSD mockups, rendered in batches</div>
+  </header>
+
+  <main>
+    <section class="panel" id="templates-panel">
+      <div class="panel-head">
+        <h2><span class="step">1</span> Templates</h2>
+        <div class="panel-actions">
+          <button class="link" data-select-all="templates">Select all</button>
+          <button class="link" data-select-none="templates">None</button>
+        </div>
+      </div>
+      <label class="dropzone" data-kind="templates">
+        <input type="file" accept=".psd,.psb" multiple hidden>
+        <strong>Drop PSD templates here</strong> or <span class="fake-link">browse</span>
+        <small>.psd or .psb with a smart object; prepared once (about 2 minutes), then reused</small>
+      </label>
+      <div class="uploads" id="templates-uploads"></div>
+      <div class="grid" id="templates-grid"></div>
+      <p class="empty" id="templates-empty">No templates yet.</p>
+    </section>
+
+    <section class="panel" id="artworks-panel">
+      <div class="panel-head">
+        <h2><span class="step">2</span> Artwork</h2>
+        <div class="panel-actions">
+          <button class="link" data-select-all="artworks">Select all</button>
+          <button class="link" data-select-none="artworks">None</button>
+        </div>
+      </div>
+      <label class="dropzone" data-kind="artworks">
+        <input type="file" accept=".png,.jpg,.jpeg,.webp,.tif,.tiff" multiple hidden>
+        <strong>Drop artwork images here</strong> or <span class="fake-link">browse</span>
+        <small>PNG, JPEG, WebP or TIFF; the whole image is fitted inside the smart object</small>
+      </label>
+      <div class="uploads" id="artworks-uploads"></div>
+      <div class="grid" id="artworks-grid"></div>
+      <p class="empty" id="artworks-empty">No artwork yet.</p>
+    </section>
+
+    <section class="panel" id="render-panel">
+      <div class="panel-head">
+        <h2><span class="step">3</span> Render</h2>
+      </div>
+      <div class="render-form">
+        <div class="field">
+          <label for="margin">Margin</label>
+          <div class="range-row">
+            <input type="range" id="margin" min="0" max="40" step="1" value="0">
+            <output id="margin-value">0%</output>
+          </div>
+          <small>Free space on every side, as a share of the smart object's shorter side.</small>
+        </div>
+        <div class="field">
+          <span class="label">Format</span>
+          <div class="segmented" role="radiogroup">
+            <label><input type="radio" name="format" value="jpg" checked><span>JPEG</span></label>
+            <label><input type="radio" name="format" value="png"><span>PNG</span></label>
+          </div>
+        </div>
+        <div class="render-go">
+          <p id="render-summary">Select at least one template and one artwork.</p>
+          <button class="primary" id="render-button" disabled>Render</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="batches-panel">
+      <div class="panel-head">
+        <h2>Batches</h2>
+      </div>
+      <div id="batches-list"></div>
+      <p class="empty" id="batches-empty">Batches you render appear here.</p>
+    </section>
+  </main>
+
+  <dialog id="viewer">
+    <div class="viewer-bar">
+      <span id="viewer-title"></span>
+      <label class="toggle" id="viewer-outline" hidden>
+        <input type="checkbox"> Outline smart objects
+      </label>
+      <a id="viewer-open" target="_blank" rel="noopener">Open full size</a>
+      <button class="icon" id="viewer-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="viewer-body">
+      <button class="nav prev" aria-label="Previous">&#8249;</button>
+      <img id="viewer-image" alt="">
+      <button class="nav next" aria-label="Next">&#8250;</button>
+    </div>
+  </dialog>
+
+  <div id="toasts" aria-live="polite"></div>
+</body>
+</html>

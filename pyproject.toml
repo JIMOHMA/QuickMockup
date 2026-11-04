@@ -1,0 +1,5 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: renders with psd-tools; takes minutes"]
+addopts = "-m 'not slow'"
+filterwarnings = ["ignore::DeprecationWarning"]
